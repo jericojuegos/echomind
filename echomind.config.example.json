@@ -1,0 +1,13 @@
+{
+  "vaultPath": "/path/to/your/ObsidianVault",
+  "conversationsPath": "/path/to/your/.echomind/conversations",
+  "projects": [
+    { "id": "my-project", "name": "My Project", "path": "/path/to/project" }
+  ],
+  "platforms": ["claude", "chatgpt", "gemini"],
+  "obsidianSync": {
+    "enabled": true,
+    "folderStructure": "by-platform",
+    "autoSync": false
+  }
+}

@@ -2,12 +2,13 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Inbox, Search, FolderKanban, Settings } from 'lucide-react';
+import { Inbox, Search, FolderKanban, Network, Settings } from 'lucide-react';
 
 const navItems = [
   { href: '/', label: 'Inbox', icon: Inbox },
   { href: '/search', label: 'Search', icon: Search },
   { href: '/projects', label: 'Projects', icon: FolderKanban },
+  { href: '/graph', label: 'Graph', icon: Network },
   { href: '/settings', label: 'Settings', icon: Settings },
 ];
 

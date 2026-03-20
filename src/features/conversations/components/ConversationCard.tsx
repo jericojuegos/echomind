@@ -2,7 +2,7 @@
 
 import { useState, useCallback } from 'react';
 import type { Platform } from '@/shared/types/conversation';
-import { Tag, FileText, CheckSquare, Fingerprint, Loader2, ChevronDown, ChevronUp } from 'lucide-react';
+import { Tag, FileText, CheckSquare, Fingerprint, Network, Loader2, ChevronDown, ChevronUp } from 'lucide-react';
 
 interface ConversationCardProps {
   id: string;
@@ -159,6 +159,13 @@ export function ConversationCard({
             >
               {activeAction === 'embed' ? <Loader2 size={14} className="animate-spin" /> : <Fingerprint size={14} />}
               {insights?.hasEmbedding ? 'Embedded' : 'Embed (Search)'}
+            </button>
+            <button 
+              className="btn btn-secondary text-xs flex items-center gap-1.5"
+              disabled={!!activeAction}
+              onClick={(e) => handleAiAction(e, 'entities', '/api/ai/extract-entities')}
+            >
+              {activeAction === 'entities' ? <Loader2 size={14} className="animate-spin" /> : <Network size={14} />} Extract Entities
             </button>
           </div>
 

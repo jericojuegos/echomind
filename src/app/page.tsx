@@ -1,5 +1,6 @@
 import { ImportDropzone } from '@/features/conversations/components/ImportDropzone';
 import { ConversationList } from '@/features/conversations/components/ConversationList';
+import { DigestPanel } from '@/features/digest/components/DigestPanel';
 
 export default function InboxPage() {
   return (
@@ -10,6 +11,7 @@ export default function InboxPage() {
       </div>
       <ImportDropzone />
       <div className="mt-lg">
+        <DigestPanel />
         <ConversationList />
       </div>
     </>

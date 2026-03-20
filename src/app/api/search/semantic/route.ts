@@ -35,9 +35,29 @@ export async function GET(req: NextRequest) {
     );
   }
 
+  // Hydrate Supabase results with local index metadata
+  const { readIndex } = await import('@/lib/storage/index');
+  const index = readIndex();
+  
+  const hydratedResults = (data || []).map((match: { conversation_id: string; similarity: number; content_preview: string }) => {
+    const entry = index.find((e) => e.id === match.conversation_id);
+    return {
+      ...(entry || {
+        id: match.conversation_id,
+        platform: 'unknown',
+        title: 'Unknown Conversation',
+        conversationDate: new Date().toISOString(),
+        tags: [],
+        syncedToObsidian: false,
+      }),
+      similarity: match.similarity, // Pass similarity to client
+      content_preview: match.content_preview,
+    };
+  });
+
   return NextResponse.json({
-    results: data || [],
-    total: data?.length || 0,
+    results: hydratedResults,
+    total: hydratedResults.length,
     query: query.trim(),
   });
 }

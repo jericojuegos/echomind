@@ -10,11 +10,12 @@ export default function SearchPage() {
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleSearch = useCallback(async (q: string) => {
+  const handleSearch = useCallback(async (q: string, semantic: boolean) => {
     setQuery(q);
     setLoading(true);
 
-    const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
+    const endpoint = semantic ? '/api/search/semantic' : '/api/search';
+    const res = await fetch(`${endpoint}?q=${encodeURIComponent(q)}`);
     const data = await res.json();
     setResults(data.results || []);
     setLoading(false);

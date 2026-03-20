@@ -4,8 +4,10 @@ import { Search as SearchIcon } from 'lucide-react';
 import { ConversationCard } from '@/features/conversations/components/ConversationCard';
 import type { IndexEntry } from '@/shared/types/conversation';
 
+export type SearchResultItem = IndexEntry & { similarity?: number; content_preview?: string };
+
 interface SearchResultsProps {
-  results: IndexEntry[];
+  results: SearchResultItem[];
   query: string;
   loading: boolean;
   onSelect?: (id: string) => void;
@@ -55,6 +57,7 @@ export function SearchResults({ results, query, loading, onSelect }: SearchResul
             conversationDate={entry.conversationDate}
             tags={entry.tags}
             syncedToObsidian={entry.syncedToObsidian}
+            similarity={entry.similarity}
             onClick={() => onSelect?.(entry.id)}
           />
         ))}
